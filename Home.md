@@ -1,3 +1,3 @@
 # dts2as Help
 
-* [Common Issues with dts2as](Common-Issues)
+* [Common Issues with dts2as]
