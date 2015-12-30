@@ -1,15 +1,5 @@
-## Warning: Multiple ActionScript symbols share the same output file path.
+## Error: Could not create SWC file. The generated ActionScript contains compile-time errors.
 
-Two symbols may have similar names that require them to be written to the same file. For example, the HTML DOM has a global `window` variable and a `Window` class. These symbols have different names, but a file system that is not case-sensitive will treat `Window.as` and `window.as` as the same file.
+This error usually indicates that `dts2as` has encountered some TypeScript syntax that it does not recognize. Please [report a bug](https://github.com/BowlerHatLLC/dts2as/issues) on Github. Be sure to include a link to download the d.ts file that you passed to `dts2as`, along with the command line arguments that you specified.
 
-Use the `--exclude` argument with `dts2as` to exclude certain symbols from the generated ActionScript.
-
-```
-dts2as --outDir ./definitions --exclude window lib.d.ts
-```
-
-If all symbols are required, run `dts2as` twice. The first time, use `--exclude` to remove one of the conflicting symbols from the output. Then, run `dts2as` a second time, and use a different `--outDir`. This time, use `--include` to include only the symbols that you excluded the first time. Add both directories to your project's source path.
-
-```
-dts2as --outDir ./definitions2 --include window lib.d.ts
-```
+As a workaround, you may be able to modify the generated ActionScript and compile it manually. You can use the `--outDir` command line argument to save the generated ActionScript to the file system. Please be aware that the generated ActionScript may contain a number of warnings related to the `undefined` keyword. These may be safely ignored.
